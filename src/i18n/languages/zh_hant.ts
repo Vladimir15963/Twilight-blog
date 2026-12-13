@@ -8,7 +8,9 @@ export const zh_hant: Translation = {
 
     // 導航
     [Key.home]: "首頁",
+    [Key.homeDescription]: "Twilight —— 簡潔、清爽而美觀的部落格主題",
     [Key.archive]: "歸檔",
+    [Key.archiveDescription]: "依時間順序整理的全部已發佈文章",
     [Key.about]: "關於",
     [Key.search]: "搜尋",
 
@@ -176,6 +178,7 @@ export const zh_hant: Translation = {
     [Key.anime]: "追番",
     [Key.animeTitle]: "我的追番記錄",
     [Key.animeSubtitle]: "記錄我的二次元之旅",
+    [Key.animeDescription]: "我看過的動畫列表",
     [Key.animeList]: "追番列表",
     [Key.animeTotal]: "總數",
     [Key.animeWatching]: "追番中",
@@ -191,6 +194,7 @@ export const zh_hant: Translation = {
 
     // 友鏈頁面
     [Key.friends]: "友鏈",
+    [Key.friendsDescription]: "精選的友誼連結站點列表",
 
     // RSS頁面
     [Key.rss]: "RSS 訂閱",
@@ -272,4 +276,17 @@ export const zh_hant: Translation = {
     [Key.musicCollapse]: "折疊播放器",
     [Key.musicVolume]: "音量控制",
     [Key.musicExpand]: "展開音樂播放器",
+    [Key.musicPlayAria]: "播放 {0} - {1}",
+    [Key.musicCoverAlt]: "封面",
+    [Key.musicLyricsEmpty]: "暫無歌詞",
+    [Key.musicLyricsLoading]: "載入歌詞中...",
+    [Key.musicLyricsJump]: "跳轉至此句",
+    [Key.musicLyricsToggle]: "切換歌詞顯示",
+
+    // 介面語言切換
+    [Key.languageSelector]: "語言",
+
+    // 通用
+    [Key.activities]: "活動",
+    [Key.timelineMoreAchievements]: "... 還有 {0} 項成就",
 };

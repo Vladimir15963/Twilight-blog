@@ -7,6 +7,8 @@ import I18nKey from "@i18n/i18nKey";
 import GridLayout from "@layouts/grid.astro";
 import BackwardButton from "@components/backwardButton.astro";
 import ImageWrapper from "@components/common/imageWrapper.astro";
+import { getLanguageLocale } from "@i18n/language";
+import { getDefaultLanguage } from "@utils/language";
 
 
 const pageTitle = LinkPresets[LinkPreset.Albums].name;
@@ -68,7 +70,7 @@ const albumsData = sortedAlbums.filter(album => album.visible);
                                             </span>
                                         )}
                                     </div>
-                                    <time>{new Date(album.date).toLocaleDateString('zh-CN')}</time>
+                                    <time data-format-date="date" data-date={album.date}>{new Date(album.date).toLocaleDateString(getLanguageLocale(getDefaultLanguage()))}</time>
                                 </div>
                                 <!-- 标签 -->
                                 {album.tags && album.tags.length > 0 && (

@@ -79,21 +79,10 @@ export type SiteConfig = {
     keywords?: string[];
     // 语言配置
     lang: SupportedLanguage;
-    // 翻译配置
-    translate?: {
-        // 启用翻译功能
-        enable: boolean;
-        // 翻译服务类型，如 'client.edge'
-        service?: string;
-        // 显示语言选择下拉框
-        showSelectTag?: boolean;
-        // 自动识别用户语言
-        autoDiscriminate?: boolean;
-        // 翻译时忽略的 CSS 类名
-        ignoreClasses?: string[];
-        // 翻译时忽略的 HTML 标签
-        ignoreTags?: string[];
-    };
+    // 自定义翻译配置
+    // 用于翻译配置项、内容标题等不在 src/i18n/languages/*.ts 中的自定义文案：
+    // 键为「基础语言原文」，值为该语言下的译文
+    customTranslations?: Partial<Record<SupportedLanguage, Record<string, string>>>;
     // 时区配置
     timeZone: -12 | -11 | -10 | -9 | -8 | -7 | -6 | -5 | -4 | -3 | -2 | -1 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
     // 字体配置

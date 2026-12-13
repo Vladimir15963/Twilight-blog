@@ -22,7 +22,21 @@ The `twilight.config.yaml` file is the heart of your blog's configuration. Here 
 
 ### Site & Localization
 
-- **Language & Translation**: Enable client-side translation using `site.translate.enable`. You can choose different services and configure auto-detection.
+- **Language & Translation**: Set the site's base language with `site.lang` (built-in: `zh_hans`, `zh_hant`, `en`, `ja`). The navigation bar language switcher translates the whole UI on the client using the bundled dictionaries in `src/i18n/languages/`, so no external translation service is involved.
+
+- **Custom Translations**: Text that is not part of the bundled dictionaries — custom navigation names/descriptions, page titles coming from content, etc. — can be translated with `site.customTranslations`. The keys are the strings written in the base language, and each language maps them to its own wording:
+
+  ```yaml
+  site:
+    customTranslations:
+      en:
+        "展览": "Exhibition"
+        "友链": "Friends"
+      ja:
+        "展览": "展示"
+  ```
+
+  Switching the interface language updates those labels together with the rest of the UI.
 
 - **Custom Fonts**: Add your own fonts by providing a CSS link or file path under `site.font`.
 

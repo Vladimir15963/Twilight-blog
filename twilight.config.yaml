@@ -6,30 +6,24 @@ site:
     title: "VLADIMIR "
     # 站点副标题
     subtitle: "HI! I'm Vladimir"
-    # 语言配置
+    # 语言配置（站点基础语言，界面其它语言由本地词典在浏览器端切换）
     lang: "zh_Hans"
-    # 翻译配置
-    translate:
-        # 启用翻译功能
-        enable: false
-        # 翻译服务#client.edge
-
-        service: ""
-        # 显示语言选择下拉框
-        showSelectTag: true
-        # 自动检测用户语言
-        autoDiscriminate: true
-        # 翻译时忽略的 CSS 类名
-        ignoreClasses:
-            - "ignore"
-            - "banner-title"
-            - "banner-subtitle"
-        # 翻译时忽略的 HTML 标签
-        ignoreTags:
-            - "script"
-            - "style"
-            - "code"
-            - "pre"
+    # 自定义翻译（可选）
+    # 用于翻译配置项、内容标题等不在 src/i18n/languages/*.ts 中的自定义文案：
+    # 键为「基础语言原文」，值为该语言下的译文，切换界面语言时自动生效
+    customTranslations:
+        en:
+            "展览": "Exhibition"
+            "我的创作与经历合集": "A collection of my creative works and experiences"
+            "友链": "Friends"
+        zh_hant:
+            "展览": "展覽"
+            "我的创作与经历合集": "我的創作與經歷合集"
+            "友链": "友鏈"
+        ja:
+            "展览": "展示"
+            "我的创作与经历合集": "創作と経験のコレクション"
+            "友链": "フレンドリンク"
     # 时区配置
     timeZone: 8
     # 字体配置
@@ -179,13 +173,13 @@ navbar:
             "Archive"
         - # 一级导航链接 - 展览 (自定义)
             # 导航名称
-            name: "Exhibition"
+            name: "展览"
             # 导航链接
             url: "/exhibition/"
             # 导航图标
             icon: "material-symbols:person"
             # 导航描述
-            description: "A collection of my creative works and experiences"
+            description: "我的创作与经历合集"
             # 子链接
             children:
                 - # 二级导航链接 - 项目 (预设)

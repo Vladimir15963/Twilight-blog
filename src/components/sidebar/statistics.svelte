@@ -12,6 +12,7 @@
     import I18nKey from "@i18n/i18nKey";
     import Icon from "@components/common/icon.svelte";
     import { onFirstScreenVisible } from "@utils/reveal";
+    import { I18N_LANGUAGE_EVENT, translateText } from "@/utils/i18nRuntime";
 
 
     let {
@@ -30,16 +31,19 @@
         side?: string,
     } = $props();
 
-    const labels = {
-        year: i18n(I18nKey.year),
-        month: i18n(I18nKey.month),
-        day: i18n(I18nKey.day),
-        posts: i18n(I18nKey.posts),
-        activities: "Activities",
-        categories: i18n(I18nKey.categories),
-        tags: i18n(I18nKey.tags),
-        statistics: i18n(I18nKey.statistics),
-    };
+    // 图表文字绘制在 canvas 上，无法走 DOM 翻译，因此这里按当前界面语言生成一次
+    const buildLabels = () => ({
+        year: translateText(i18n(I18nKey.year)),
+        month: translateText(i18n(I18nKey.month)),
+        day: translateText(i18n(I18nKey.day)),
+        posts: translateText(i18n(I18nKey.posts)),
+        activities: translateText(i18n(I18nKey.activities)),
+        categories: translateText(i18n(I18nKey.categories)),
+        tags: translateText(i18n(I18nKey.tags)),
+        statistics: translateText(i18n(I18nKey.statistics)),
+    });
+
+    let labels = $state(buildLabels());
 
     let container = $state<HTMLDivElement>();
     let heatmapContainer = $state<HTMLDivElement>();
@@ -437,8 +441,19 @@
         });
         observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
+        // 切换界面语言后重建图表文案并重绘（canvas 内的文字不会随 DOM 翻译更新）
+        const handleLanguageChange = () => {
+            labels = buildLabels();
+            if (isInitialized) {
+                initActivityChart(true);
+                if (isDesktop) initRadarCharts();
+            }
+        };
+
+        window.addEventListener(I18N_LANGUAGE_EVENT, handleLanguageChange);
         window.addEventListener('resize', handleResize);
         return () => {
+            window.removeEventListener(I18N_LANGUAGE_EVENT, handleLanguageChange);
             window.removeEventListener('resize', handleResize);
             observer.disconnect();
             if (visibilityObserver) visibilityObserver.disconnect();

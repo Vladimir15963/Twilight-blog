@@ -1,20 +1,20 @@
 ---
-title: Friends
+title: 友链
 ---
 
-## How to Apply
+## 申请方式
 
-Please send your website information to: xxx@xxx.com
+欢迎交换友链，请将您的站点信息发送至：xxx@xxx.com
 
-Email Subject:
+邮件主题：
 ```
-Request to Add Friend
+申请添加友链
 ```
 
-Email Content (Template):
+邮件内容（模板）：
 ```
-Site Name: [Your Site Name]
-Site Desc: [Your Site Description]
-Site Link: [Your Site Link]
-Avatar Link: [Your Avatar Link]
+站点名称：[您的站点名称]
+站点描述：[您的站点描述]
+站点链接：[您的站点链接]
+头像链接：[您的头像链接]
 ```

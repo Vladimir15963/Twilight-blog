@@ -4,7 +4,9 @@ enum I18nKey {
 
     // 导航
     home = "home",
+    homeDescription = "homeDescription",
     archive = "archive",
+    archiveDescription = "archiveDescription",
     about = "about",
     search = "search",
 
@@ -173,6 +175,7 @@ enum I18nKey {
     anime = "anime",
     animeTitle = "animeTitle",
     animeSubtitle = "animeSubtitle",
+    animeDescription = "animeDescription",
     animeList = "animeList",
     animeTotal = "animeTotal",
     animeWatching = "animeWatching",
@@ -188,6 +191,7 @@ enum I18nKey {
 
     // 友链页面
     friends = "friends",
+    friendsDescription = "friendsDescription",
 
     // RSS页面
     rss = "rss",
@@ -269,6 +273,19 @@ enum I18nKey {
     musicCollapse = "musicCollapse",
     musicVolume = "musicVolume",
     musicExpand = "musicExpand",
+    musicPlayAria = "musicPlayAria",
+    musicCoverAlt = "musicCoverAlt",
+    musicLyricsEmpty = "musicLyricsEmpty",
+    musicLyricsLoading = "musicLyricsLoading",
+    musicLyricsJump = "musicLyricsJump",
+    musicLyricsToggle = "musicLyricsToggle",
+
+    // 界面语言切换
+    languageSelector = "languageSelector",
+
+    // 通用
+    activities = "activities",
+    timelineMoreAchievements = "timelineMoreAchievements",
 }
 
 export default I18nKey;

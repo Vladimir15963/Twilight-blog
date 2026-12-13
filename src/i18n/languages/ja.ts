@@ -8,7 +8,9 @@ export const ja: Translation = {
 
     // ナビゲーション
     [Key.home]: "ホーム",
+    [Key.homeDescription]: "Twilight - シンプルで美しいブログテーマ",
     [Key.archive]: "アーカイブ",
+    [Key.archiveDescription]: "公開されたすべての記事を時系列で並べた一覧",
     [Key.about]: "について",
     [Key.search]: "検索",
 
@@ -176,6 +178,7 @@ export const ja: Translation = {
     [Key.anime]: "アニメ",
     [Key.animeTitle]: "私のアニメリスト",
     [Key.animeSubtitle]: "私の二次元の旅を記録する",
+    [Key.animeDescription]: "視聴したアニメのリスト",
     [Key.animeList]: "アニメリスト",
     [Key.animeTotal]: "合計",
     [Key.animeWatching]: "視聴中",
@@ -191,6 +194,7 @@ export const ja: Translation = {
 
     // 友達ページ
     [Key.friends]: "友達",
+    [Key.friendsDescription]: "厳選したフレンドサイトのリスト",
 
     // RSSページ
     [Key.rss]: "RSSフィード",
@@ -272,4 +276,17 @@ export const ja: Translation = {
     [Key.musicCollapse]: "プレイヤーを閉じる",
     [Key.musicVolume]: "音量調節",
     [Key.musicExpand]: "音楽プレイヤーを展開",
+    [Key.musicPlayAria]: "再生 {0} - {1}",
+    [Key.musicCoverAlt]: "カバー",
+    [Key.musicLyricsEmpty]: "歌詞がありません",
+    [Key.musicLyricsLoading]: "歌詞を読み込み中...",
+    [Key.musicLyricsJump]: "この行へジャンプ",
+    [Key.musicLyricsToggle]: "歌詞表示を切り替え",
+
+    // 表示言語の切り替え
+    [Key.languageSelector]: "言語",
+
+    // 共通
+    [Key.activities]: "アクティビティ",
+    [Key.timelineMoreAchievements]: "…ほか {0} 件の実績",
 };

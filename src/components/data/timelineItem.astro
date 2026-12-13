@@ -2,6 +2,8 @@
 import { i18n } from "@i18n/translation";
 import I18nKey from "@i18n/i18nKey";
 import Icon from "@components/common/icon.astro";
+import { getLanguageLocale } from "@i18n/language";
+import { getDefaultLanguage } from "@utils/language";
 
 
 export interface Props {
@@ -100,10 +102,11 @@ const getLinkIcon = (type: string) => {
     }
 };
 
-// 格式化日期
+// 格式化日期（按站点基础语言的 locale 服务端渲染，客户端由 i18n 运行时按界面语言重排）
 const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString("zh-CN", { year: "numeric", month: "long" });
+    if (Number.isNaN(date.getTime())) return dateString;
+    return date.toLocaleDateString(getLanguageLocale(getDefaultLanguage()), { year: "numeric", month: "long" });
 };
 
 // 计算持续时间
@@ -206,7 +209,7 @@ const itemColor = item.color || "#3B82F6";
                 <!-- 时间和地点信息 -->
                 <div class={`flex items-center gap-4 mb-3 text-black/60 dark:text-white/60 ${sizeClasses.meta}`}>
                     <div>
-                        {formatDate(item.startDate)} - {item.endDate ? formatDate(item.endDate) : i18n(I18nKey.timelinePresent)}
+                        <time data-format-date="year-month" data-date={item.startDate}>{formatDate(item.startDate)}</time>{" - "}{item.endDate ? <time data-format-date="year-month" data-date={item.endDate}>{formatDate(item.endDate)}</time> : i18n(I18nKey.timelinePresent)}
                     </div>
                     <div>•</div>
                     <div>{getDuration(item.startDate, item.endDate)}</div>
@@ -309,7 +312,7 @@ const itemColor = item.color || "#3B82F6";
             </div>
             <!-- 时间信息 -->
             <div class={`text-black/70 dark:text-white/70 mb-3 ${sizeClasses.meta}`}>
-                {formatDate(item.startDate)} - {item.endDate ? formatDate(item.endDate) : i18n(I18nKey.timelinePresent)} ({getDuration(item.startDate, item.endDate)})
+                <time data-format-date="year-month" data-date={item.startDate}>{formatDate(item.startDate)}</time>{" - "}{item.endDate ? <time data-format-date="year-month" data-date={item.endDate}>{formatDate(item.endDate)}</time> : i18n(I18nKey.timelinePresent)} ({getDuration(item.startDate, item.endDate)})
             </div>
             <!-- 描述 -->
             <p class={`text-black/60 dark:text-white/60 mb-4 ${sizeClasses.description}`}>
@@ -330,7 +333,7 @@ const itemColor = item.color || "#3B82F6";
                         ))}
                         {item.achievements.length > 3 && (
                             <li class={`text-black/60 dark:text-white/60 ${sizeClasses.description}`}>
-                                ... 还有 {item.achievements.length - 3} 项成就
+                                {i18n(I18nKey.timelineMoreAchievements).replace("{0}", String(item.achievements.length - 3))}
                             </li>
                         )}
                     </ul>

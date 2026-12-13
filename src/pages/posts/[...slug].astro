@@ -11,6 +11,7 @@ import { formatDateToYYYYMMDD } from "@utils/date";
 import { getFileDirFromPath, getPostUrl, getPostUrlBySlug, removeFileExtension} from "@utils/url";
 import { SUPPORTED_LANGUAGES, langToTranslateMap } from "@i18n/language";
 import { i18n, getTranslation } from "@i18n/translation";
+import { getBaseLanguage } from "@utils/language";
 import I18nKey from "@i18n/i18nKey";
 import License from "@components/post/license.astro";
 import Markdown from "@components/common/markdown.astro";
@@ -79,14 +80,16 @@ const lastModifiedKeys = [
     I18nKey.second
 ];
 
-const lastModifiedTranslations = {};
+const lastModifiedTranslations: Record<string, Record<string, string>> = {};
 for (const lang of SUPPORTED_LANGUAGES) {
-    const translateCode = langToTranslateMap[lang];
-    lastModifiedTranslations[translateCode] = {};
     const translation = getTranslation(lang);
+    const entryTranslations: Record<string, string> = {};
     for (const key of lastModifiedKeys) {
-        lastModifiedTranslations[translateCode][key] = translation[key];
+        entryTranslations[key] = translation[key];
     }
+    // 同时以站内语言代码和旧版翻译服务代码作为 key，兼容历史缓存
+    lastModifiedTranslations[lang] = entryTranslations;
+    lastModifiedTranslations[langToTranslateMap[lang]] = entryTranslations;
 }
 
 const jsonLd = {
@@ -249,7 +252,7 @@ const jsonLd = {
                 class="ignore"
                 data-last-modified={lastModified}
                 data-translations={JSON.stringify(lastModifiedTranslations)}
-                data-default-lang={langToTranslateMap[siteConfig.lang]}
+                data-default-lang={getBaseLanguage()}
                 style="display: none;"
             ></div>
 
@@ -273,8 +276,11 @@ const jsonLd = {
                         // 获取当前语言翻译数据
                         const translations = JSON.parse(lastModifiedElement.dataset.translations);
                         const defaultLang = lastModifiedElement.dataset.defaultLang;
-                        // translate.js 在 localStorage 中使用 'selected-language' 存储目标语言
-                        const currentLang = localStorage.getItem('selected-language') || defaultLang;
+                        // 界面语言选择器使用 'selected-language' 存储站内语言代码
+                        const storedLang = (localStorage.getItem('selected-language') || defaultLang)
+                            .toLowerCase()
+                            .replace(/-/g, '_');
+                        const currentLang = storedLang;
                         
                         // 获取对应的翻译文本
                         const langTranslations = translations[currentLang] || translations[defaultLang] || Object.values(translations)[0];
@@ -321,7 +327,7 @@ const jsonLd = {
                             />
                         </div>
                         <div class="flex flex-col gap-0.1">
-                            <div id="modifiedtime" class="text-[1.0rem] leading-tight text-black/75 dark:text-white/75 ignore"></div>
+                            <div id="modifiedtime" translate="no" class="text-[1.0rem] leading-tight text-black/75 dark:text-white/75 ignore"></div>
                             <p class="text-[0.8rem] leading-tight text-black/75 dark:text-white/75">
                                 {i18n(I18nKey.lastModifiedOutdated)}
                             </p>

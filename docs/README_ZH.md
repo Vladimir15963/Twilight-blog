@@ -77,7 +77,7 @@
 
 ### 兼容适配
 - **响应式设计**: 支持桌面端、移动端无缝切换
-- **多语言能力**: 3 种 UI 语言 (中/英/日) 与 12+ 种页面翻译
+- **多语言能力**: 原生界面语言切换（简中 / 繁中 / 英文 / 日文），基于内置本地词典与 `site.customTranslations` 自定义词条，不依赖外部翻译服务
 - **多平台部署**: 适配 Cloudflare、Netlify、Vercel、EdgeOne 等静态托管平台
 - **Docker 支持**: 即用型 Docker 和 docker-compose 配置
 
@@ -135,4 +135,3 @@ PS: 经用户反馈，目前包括 ESA 在内的部分平台无法正常使用�
 
 - 原型 - [Fuwari](https://github.com/saicaca/fuwari)
 - 灵感 - [Yukina](https://github.com/WhitePaper233/yukina) & [Mizuki](https://github.com/matsuzaka-yuki/Mizuki)
-- 翻译 - [translate](https://gitee.com/mail_osc/translate)

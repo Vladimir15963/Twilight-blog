@@ -2,7 +2,7 @@
 title: About
 ---
 
-# About This Site
+# 关于
 
 Twilight is a CMS integrated static blog template built with [Astro](https://astro.build) framework.
 

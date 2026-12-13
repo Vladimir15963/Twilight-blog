@@ -77,7 +77,7 @@ English | [**中文**](docs/README_ZH.md)
 
 ### Compatibility
 - **Modern & Responsive Design**: Fully optimized for desktop and mobile devices
-- **Multilingual Capability**: 3 UI languages (en/zh/ja) & 12+ page translation languages
+- **Multilingual Capability**: Native UI language switching (en / zh-Hans / zh-Hant / ja) powered by bundled local dictionaries plus `site.customTranslations` for custom labels, no external translation service required
 - **Multiple Deployment Adapters**: Support Cloudflare, Netlify, Vercel, EdgeOne and other static hosting platforms
 - **Docker Support**: Ready-to-use Docker and docker-compose setup
 
@@ -133,4 +133,3 @@ Deploy your blog to any static hosting platform
 
 - Prototype   - [Fuwari](https://github.com/saicaca/fuwari)
 - Inspiration - [Yukina](https://github.com/WhitePaper233/yukina) & [Mizuki](https://github.com/matsuzaka-yuki/Mizuki)
-- Translation - [translate](https://gitee.com/mail_osc/translate)

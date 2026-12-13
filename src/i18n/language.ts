@@ -4,9 +4,9 @@
  */
 
 import type I18nKey from "./i18nKey";
-import { en } from "./languages/_en";
+import { en } from "./languages/en";
 import { zh_hant } from "./languages/zh_hant";
-import { zh_hans } from "./languages/en";
+import { zh_hans } from "./languages/zh_hans";
 import { ja } from "./languages/ja";
 
 export type Translation = {
@@ -187,6 +187,7 @@ export function hasLocalTranslation(lang: SupportedLanguage): boolean {
 
 /**
  * 获取所有支持翻译的语言列表（用于 Translator）
+ * @deprecated 外部翻译服务已移除，界面语言切换请使用 getLocalTranslationLanguages()
  */
 export function getSupportedTranslateLanguages() {
     return Object.entries(LANGUAGE_CONFIG).map(([code, config]) => ({
@@ -194,5 +195,93 @@ export function getSupportedTranslateLanguages() {
         name: config.displayName,
         icon: config.icon,
         langCode: code,
+    }));
+}
+
+/**
+ * 规整任意语言代码：去除首尾空白、统一小写、连字符转下划线。
+ * 例如 "zh-Hans" → "zh_hans"，"EN_us" → "en_us"
+ */
+export function normalizeLangCode(code: string | null | undefined): string {
+    return (code ?? "").trim().toLowerCase().replace(/-/g, "_");
+}
+
+/**
+ * 将任意来源的语言代码解析为站内使用的 SupportedLanguage。
+ * 支持：
+ *  - 配置中的语言 key（大小写不敏感，如 zh_Hans / ZH_HANS）
+ *  - BCP 47 标签（如 zh-CN、zh-Hans-CN、en_US、ja-JP）
+ *  - 旧版翻译服务的语言代码（如 chinese_simplified），用于迁移历史缓存
+ */
+export function resolveSupportedLanguage(
+    code: string | null | undefined,
+): SupportedLanguage | undefined {
+    const raw = (code ?? "").trim();
+    if (!raw) return undefined;
+
+    const normalized = normalizeLangCode(raw);
+
+    // 1. 配置中的语言 key，例如 zh_Hans → zh_hans
+    if (normalized in LANGUAGE_CONFIG) {
+        return normalized as SupportedLanguage;
+    }
+
+    // 2. 旧版翻译服务代码，例如 chinese_simplified
+    if (raw in translateToLangMap) {
+        return translateToLangMap[raw] as SupportedLanguage;
+    }
+    if (normalized in translateToLangMap) {
+        return translateToLangMap[normalized] as SupportedLanguage;
+    }
+
+    // 3. region 变体，例如 zh_cn → zh_hans、zh_tw → zh_hant
+    if (normalized in LANGUAGE_REGION_MAP) {
+        return LANGUAGE_REGION_MAP[normalized];
+    }
+
+    // 4. 依次截断 BCP 47 子标签，例如 zh_hans_cn → zh_hans、en_us_posix → en_us → en
+    const parts = normalized.split("_").filter(Boolean);
+    for (let i = parts.length - 1; i >= 1; i--) {
+        const candidate = parts.slice(0, i).join("_");
+        if (candidate in LANGUAGE_CONFIG) {
+            return candidate as SupportedLanguage;
+        }
+        if (candidate in LANGUAGE_REGION_MAP) {
+            return LANGUAGE_REGION_MAP[candidate];
+        }
+    }
+
+    return undefined;
+}
+
+/**
+ * 获取语言对应的 Intl locale，无法识别时回退到英文 locale。
+ */
+export function getLanguageLocale(code: string | null | undefined): string {
+    const resolved = resolveSupportedLanguage(code);
+    return resolved ? LANGUAGE_CONFIG[resolved].locale : LANGUAGE_CONFIG.en.locale;
+}
+
+/**
+ * 站内可用于界面切换的语言（即存在本地翻译模块的语言）。
+ * 语言切换器只应展示这些语言，避免出现没有译文、切换后仍是原文的选项。
+ */
+export interface LocalTranslationLanguage {
+    /** 站内语言代码，如 zh_hans */
+    code: SupportedLanguage;
+    /** 语言原生的显示名称，如 简体中文 */
+    name: string;
+    /** 语言图标 */
+    icon: string;
+    /** Intl 使用的 locale */
+    locale: string;
+}
+
+export function getLocalTranslationLanguages(): LocalTranslationLanguage[] {
+    return SUPPORTED_LANGUAGES.filter((code) => hasLocalTranslation(code)).map((code) => ({
+        code,
+        name: LANGUAGE_CONFIG[code].displayName,
+        icon: LANGUAGE_CONFIG[code].icon,
+        locale: LANGUAGE_CONFIG[code].locale,
     }));
 }
