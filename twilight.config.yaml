@@ -7,14 +7,14 @@ site:
     # 站点副标题
     subtitle: "HI! I'm Vladimir"
     # 语言配置
-    lang: "en"
+    lang: "zh_Hans"
     # 翻译配置
     translate:
         # 启用翻译功能
-        enable: true
-        # 翻译服务#
+        enable: false
+        # 翻译服务#client.edge
 
-        service: "client.edge"
+        service: ""
         # 显示语言选择下拉框
         showSelectTag: true
         # 自动检测用户语言

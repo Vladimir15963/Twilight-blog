@@ -4,9 +4,9 @@
  */
 
 import type I18nKey from "./i18nKey";
-import { en } from "./languages/en";
+import { en } from "./languages/_en";
 import { zh_hant } from "./languages/zh_hant";
-import { zh_hans } from "./languages/zh_hans";
+import { zh_hans } from "./languages/en";
 import { ja } from "./languages/ja";
 
 export type Translation = {
