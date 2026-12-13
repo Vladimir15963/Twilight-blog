@@ -7,15 +7,16 @@ site:
     # 站点副标题
     subtitle: "HI! I'm Vladimir"
     # 语言配置
-    lang: "zh-Hans"
+    lang: "en"
     # 翻译配置
     translate:
         # 启用翻译功能
-        enable: false
-        # 翻译服务
+        enable: true
+        # 翻译服务#
+
         service: "client.edge"
         # 显示语言选择下拉框
-        showSelectTag: false
+        showSelectTag: true
         # 自动检测用户语言
         autoDiscriminate: true
         # 翻译时忽略的 CSS 类名
@@ -77,10 +78,10 @@ site:
                 # 在主页显示文本
                 enable: true
                 # 主标题
-                title: "Twilight"
+                title: "VLADIMIR Blog"
                 # 副标题，支持单个字符串或字符串数组
                 subtitle:
-                    - "Illuminate Our Paths"
+                    - "“什么是ARG？”"
                 # 副标题打字机效果
                 typewriter:
                     # 启用副标题打字机效果
