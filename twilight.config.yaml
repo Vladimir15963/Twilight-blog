@@ -75,7 +75,7 @@ site:
                 title: "VLADIMIR Blog"
                 # 副标题，支持单个字符串或字符串数组
                 subtitle:
-                    - "“慢慢的氧化....”"
+                    - "（︶^︶）正在学习变得有趣..."
                 # 副标题打字机效果
                 typewriter:
                     # 启用副标题打字机效果
@@ -130,15 +130,15 @@ site:
             # 是否启用加载标题
             enable: true
             # 加载标题文本
-            content: "LOADING"
+            content: "耶！！"
             # 动画周期 (s)
-            interval: 1.5
+            interval: 0.75
         # 加载动画配置
         spinner:
             # 是否启用加载动画
             enable: true
             # 动画周期 (s)
-            interval: 1.5
+            interval: 0.75
     # favicon 配置
     favicon: []
     # bangumi 配置
@@ -448,16 +448,16 @@ musicPlayer:
 # 看板娘配置
 pio:
     # 启用看板娘
-    enable: false
+    enable: true
     # 模型文件路径
     models:
-        - "/pio/models/pio/model.json"
+        - "/pio/models/umaru/model.json"
     # 看板娘位置
     position: "left"
     # 看板娘宽度
-    width: 280
+    width: 100
     # 看板娘高度
-    height: 250
+    height: 300
     # 展现模式
     mode: "draggable"
     # 是否在移动设备上隐藏
@@ -465,12 +465,12 @@ pio:
     # 对话框配置
     dialog:
         # 欢迎词
-        welcome: "Welcome!"
+        welcome: "你好!"
         # 触摸提示
         touch:
-            - "What are you doing?"
-            - "Stop touching me!"
-            - "Don't bully me like that!"
+            - "欸嘿嘿嘿?"
+            - "戳我戳我!"
+            - "我是小埋!"
             - "(｡í _ ì｡)"
         # 首页提示
         home: "Click here to go back to homepage!"

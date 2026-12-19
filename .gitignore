@@ -20,3 +20,4 @@ pnpm-debug.log*
 # private config
 .env
 .env
+.env
